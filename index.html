@@ -31,7 +31,7 @@ window.addEventListener('resize',resize);resize();
 var cfg={n:'Su nutrióloga',d:15,w:''};
 var START=110,IDEAL=75,st='inicio',p,things,pops,weight,kcal,lives,spawn,food,t=0,scroll=0,safe,shield,dbl,slow,endAt=0,msg='',msgT=0,level=1,banner=0;
 var LEVELS=[{n:'Nivel 1 · Parque',to:101,sp:1,gap:1},{n:'Nivel 2 · ¡Al gym!',to:92,sp:1.18,gap:.88},{n:'Nivel 3 · Gym intenso',to:84,sp:1.38,gap:.76},{n:'Nivel 4 · ¡Final!',to:75,sp:1.6,gap:.64}];
-function reset(){p={y:0,vy:0,jumps:0};things=[];pops=[];weight=START;kcal=0;lives=3;spawn=1.4;food=.8;safe=0;shield=false;dbl=0;slow=0;msgT=0;level=1;banner=2;}
+function reset(){p={y:0,vy:0,jumps:0};things=[];pops=[];weight=START;kcal=0;lives=5;spawn=1.4;food=.8;safe=0;shield=false;dbl=0;slow=0;msgT=0;level=1;banner=2;}
 reset();
 function act(){if(st==='juego'){var max=dbl>0?2:1;if(p.jumps<max){p.vy=-640;p.jumps++;}return;}
  if((st==='fin'||st==='meta')&&new Date().getTime()-endAt<900)return;if(st!=='pausa')reset();st='juego';}
@@ -119,7 +119,7 @@ function draw(){var i,x,h,m,a;g.setTransform(S,0,0,S,0,0);
   for(i=0;i<lives;i++)el(22+i*22,100,7,7,'#ff5d6c');
   if(msgT>0)text(msg,W/2,140,18,'#d9ffcf');if(dbl>0)text('Doble salto '+Math.ceil(dbl)+'s',W/2,166,13,'#fff');}
  if(st==='inicio'){text('BETO',W/2,H*.16,46,'#ffd45a');text('EN MOVIMIENTO',W/2,H*.16+36,27,'#fff');text('con '+cfg.n,W/2,H*.16+68,16,'#fff');
-  text('4 niveles: parque → gym → intenso → final',W/2,H*.34,15,'#ffe27a');text('Toca para saltar',W/2,H*.38,21,'#fff');text('Llegue a '+IDEAL+' kg y gane '+cfg.d+'% en consulta',W/2,H*.38+30,14,'#ffe27a');text('Juego ilustrativo, no es consejo médico',W/2,GY+70,11,'#fff');}
+  text('4 niveles: parque → gym → intenso → final · 5 vidas',W/2,H*.34,15,'#ffe27a');text('Toca para saltar',W/2,H*.38,21,'#fff');text('Llegue a '+IDEAL+' kg y gane '+cfg.d+'% en consulta',W/2,H*.38+30,14,'#ffe27a');text('Juego ilustrativo, no es consejo médico',W/2,GY+70,11,'#fff');}
  if(st==='pausa')text('Pausa: toca para seguir',W/2,H*.4,20,'#fff');
  if(st==='fin'){text('¡Buen intento!',W/2,H*.26,32,'#ffd45a');text('Beto llegó a '+weight.toFixed(1)+' kg',W/2,H*.26+40,18,'#fff');text(Math.floor(kcal)+' calorías quemadas',W/2,H*.26+70,16,'#fff');text('Toca para reintentar',W/2,H*.26+120,18,'#ffe27a');}
  if(st==='meta'){text('¡Meta lograda!',W/2,H*.24,34,'#7be36a');text(cfg.d+'% de descuento',W/2,H*.24+52,30,'#ffd45a');text('en consulta con '+cfg.n,W/2,H*.24+84,16,'#fff');text(Math.floor(kcal)+' calorías quemadas',W/2,H*.24+116,15,'#fff');}
